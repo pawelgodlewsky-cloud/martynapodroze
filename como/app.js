@@ -49,51 +49,51 @@ const POINT_IMAGE_OVERRIDES = Object.freeze({
 
 const POINT_EDITORIAL_IMAGES = Object.freeze({
   "bg-porta-nuova": [
-    { src: "../blog/assets/bergamo-jeden-dzien/bergamo-porta-nuova-900.webp", width: 900, height: 1200, alt: "Porta Nuova i widok na Città Alta w Bergamo", position: "50% 48%" },
-    { src: "../blog/assets/bergamo-jeden-dzien/bergamo-pomnik-donizettiego-900.webp", width: 900, height: 1200, alt: "Martyna przy pomniku Gaetana Donizettiego w dolnym Bergamo", position: "50% 35%" }
+    { src: "/blog/assets/bergamo-jeden-dzien/bergamo-porta-nuova-900.webp", width: 900, height: 1200, alt: "Porta Nuova i widok na Città Alta w Bergamo", position: "50% 48%" },
+    { src: "/blog/assets/bergamo-jeden-dzien/bergamo-pomnik-donizettiego-900.webp", width: 900, height: 1200, alt: "Martyna przy pomniku Gaetana Donizettiego w dolnym Bergamo", position: "50% 35%" }
   ],
   "d4-porta-nuova": [
-    { src: "../blog/assets/bergamo-jeden-dzien/bergamo-porta-nuova-900.webp", width: 900, height: 1200, alt: "Porta Nuova i widok na Città Alta w Bergamo", position: "50% 48%" },
-    { src: "../blog/assets/bergamo-jeden-dzien/bergamo-pomnik-donizettiego-900.webp", width: 900, height: 1200, alt: "Martyna przy pomniku Gaetana Donizettiego w dolnym Bergamo", position: "50% 35%" }
+    { src: "/blog/assets/bergamo-jeden-dzien/bergamo-porta-nuova-900.webp", width: 900, height: 1200, alt: "Porta Nuova i widok na Città Alta w Bergamo", position: "50% 48%" },
+    { src: "/blog/assets/bergamo-jeden-dzien/bergamo-pomnik-donizettiego-900.webp", width: 900, height: 1200, alt: "Martyna przy pomniku Gaetana Donizettiego w dolnym Bergamo", position: "50% 35%" }
   ],
   "bg-mercato": [
-    { src: "../blog/assets/bergamo-jeden-dzien/bergamo-via-gombito-900.webp", width: 900, height: 1200, alt: "Via Gombito prowadząca przez Città Alta w Bergamo", position: "50% 52%" },
-    { src: "../blog/assets/bergamo-jeden-dzien/bergamo-boczna-uliczka-900.webp", width: 900, height: 1373, alt: "Spokojna brukowana uliczka w Città Alta", position: "50% 52%" }
+    { src: "/blog/assets/bergamo-jeden-dzien/bergamo-via-gombito-900.webp", width: 900, height: 1200, alt: "Via Gombito prowadząca przez Città Alta w Bergamo", position: "50% 52%" },
+    { src: "/blog/assets/bergamo-jeden-dzien/bergamo-boczna-uliczka-900.webp", width: 900, height: 1373, alt: "Spokojna brukowana uliczka w Città Alta", position: "50% 52%" }
   ],
   "bg-piazza-vecchia": [
-    { src: "../blog/assets/bergamo-jeden-dzien/bergamo-piazza-vecchia-campanone-900.webp", width: 900, height: 1200, alt: "Piazza Vecchia i wieża Campanone w Bergamo", position: "50% 42%" },
-    { src: "../blog/assets/bergamo-jeden-dzien/bergamo-palazzo-della-ragione-900.webp", width: 900, height: 962, alt: "Schody Palazzo della Ragione na Piazza Vecchia", position: "50% 47%" },
-    { src: "../blog/assets/lombardia/bergamo-gelato-piazza-vecchia-900.webp", width: 900, height: 1200, alt: "Gelato na Piazza Vecchia w Bergamo", position: "50% 48%" }
+    { src: "/blog/assets/bergamo-jeden-dzien/bergamo-piazza-vecchia-campanone-900.webp", width: 900, height: 1200, alt: "Piazza Vecchia i wieża Campanone w Bergamo", position: "50% 42%" },
+    { src: "/blog/assets/bergamo-jeden-dzien/bergamo-palazzo-della-ragione-900.webp", width: 900, height: 962, alt: "Schody Palazzo della Ragione na Piazza Vecchia", position: "50% 47%" },
+    { src: "/blog/assets/lombardia/bergamo-gelato-piazza-vecchia-900.webp", width: 900, height: 1200, alt: "Gelato na Piazza Vecchia w Bergamo", position: "50% 48%" }
   ],
   "bg-basilica": [
-    { src: "../blog/assets/lombardia/bergamo-cappella-colleoni-900.webp", width: 900, height: 1200, alt: "Martyna przed Cappella Colleoni w Bergamo", position: "50% 42%" },
-    { src: "../blog/assets/bergamo-jeden-dzien/bergamo-cappella-colleoni-martyna-900.webp", width: 814, height: 1600, alt: "Martyna na tle zdobionej fasady Cappella Colleoni", position: "50% 34%" }
+    { src: "/blog/assets/lombardia/bergamo-cappella-colleoni-900.webp", width: 900, height: 1200, alt: "Martyna przed Cappella Colleoni w Bergamo", position: "50% 42%" },
+    { src: "/blog/assets/bergamo-jeden-dzien/bergamo-cappella-colleoni-martyna-900.webp", width: 814, height: 1600, alt: "Martyna na tle zdobionej fasady Cappella Colleoni", position: "50% 34%" }
   ],
   "bg-campanone": [
-    { src: "../blog/assets/bergamo-jeden-dzien/bergamo-piazza-vecchia-campanone-900.webp", width: 900, height: 1200, alt: "Wieża Campanone nad Piazza Vecchia", position: "50% 35%" }
+    { src: "/blog/assets/bergamo-jeden-dzien/bergamo-piazza-vecchia-campanone-900.webp", width: 900, height: 1200, alt: "Wieża Campanone nad Piazza Vecchia", position: "50% 35%" }
   ],
   "bg-colle-aperto": [
-    { src: "../blog/assets/bergamo-jeden-dzien/bergamo-aperitivo-900.webp", width: 900, height: 1037, alt: "Aperitivo z przekąskami w Bergamo", position: "50% 50%" },
-    { src: "../blog/assets/bergamo-jeden-dzien/bergamo-pizza-900.webp", width: 900, height: 1200, alt: "Pizza i kieliszek wina w Bergamo", position: "50% 42%" },
-    { src: "../blog/assets/lombardia/bergamo-lokalny-lunch-900.webp", width: 900, height: 1129, alt: "Lokalny lunch z makaronem w Bergamo", position: "50% 50%" }
+    { src: "/blog/assets/bergamo-jeden-dzien/bergamo-aperitivo-900.webp", width: 900, height: 1037, alt: "Aperitivo z przekąskami w Bergamo", position: "50% 50%" },
+    { src: "/blog/assets/bergamo-jeden-dzien/bergamo-pizza-900.webp", width: 900, height: 1200, alt: "Pizza i kieliszek wina w Bergamo", position: "50% 42%" },
+    { src: "/blog/assets/lombardia/bergamo-lokalny-lunch-900.webp", width: 900, height: 1129, alt: "Lokalny lunch z makaronem w Bergamo", position: "50% 50%" }
   ],
   "bg-porta-san-giacomo": [
-    { src: "../blog/assets/bergamo-jeden-dzien/bergamo-porta-san-giacomo-900.webp", width: 900, height: 1200, alt: "Porta San Giacomo i widok na dolne Bergamo", position: "50% 48%" }
+    { src: "/blog/assets/bergamo-jeden-dzien/bergamo-porta-san-giacomo-900.webp", width: 900, height: 1200, alt: "Porta San Giacomo i widok na dolne Bergamo", position: "50% 48%" }
   ],
   "co-lovers": [
-    { src: "../blog/assets/lombardia/varenna-promenada-jezioro-como-900.webp", width: 900, height: 1200, alt: "Martyna na promenadzie nad jeziorem Como w Varennie", position: "50% 47%" }
+    { src: "/blog/assets/lombardia/varenna-promenada-jezioro-como-900.webp", width: 900, height: 1200, alt: "Martyna na promenadzie nad jeziorem Como w Varennie", position: "50% 47%" }
   ],
   "co-villa-monastero": [
-    { src: "../blog/assets/lombardia/varenna-villa-monastero-900.webp", width: 900, height: 1200, alt: "Martyna na tarasie Villa Monastero nad jeziorem Como", position: "50% 43%" }
+    { src: "/blog/assets/lombardia/varenna-villa-monastero-900.webp", width: 900, height: 1200, alt: "Martyna na tarasie Villa Monastero nad jeziorem Como", position: "50% 43%" }
   ],
   "mi-duomo": [
-    { src: "../blog/assets/lombardia/mediolan-duomo-martyna-900.webp", width: 900, height: 1389, alt: "Martyna przed katedrą Duomo w Mediolanie", position: "50% 40%" }
+    { src: "/blog/assets/lombardia/mediolan-duomo-martyna-900.webp", width: 900, height: 1389, alt: "Martyna przed katedrą Duomo w Mediolanie", position: "50% 40%" }
   ],
   "mi-galleria": [
-    { src: "../blog/assets/lombardia/mediolan-mozaika-byka-900.webp", width: 900, height: 902, alt: "Mozaika z bykiem w Galleria Vittorio Emanuele II", position: "50% 50%" }
+    { src: "/blog/assets/lombardia/mediolan-mozaika-byka-900.webp", width: 900, height: 902, alt: "Mozaika z bykiem w Galleria Vittorio Emanuele II", position: "50% 50%" }
   ],
   "mi-castello": [
-    { src: "../blog/assets/lombardia/mediolan-castello-sforzesco-900.webp", width: 900, height: 1164, alt: "Martyna przed Castello Sforzesco w Mediolanie", position: "50% 45%" }
+    { src: "/blog/assets/lombardia/mediolan-castello-sforzesco-900.webp", width: 900, height: 1164, alt: "Martyna przed Castello Sforzesco w Mediolanie", position: "50% 45%" }
   ]
 });
 
