@@ -11,7 +11,7 @@
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
   <script>
     (() => {
-      const release = "41";
+      const release = "42";
       const releaseKey = "lombardia-guide-release";
       if (localStorage.getItem(releaseKey) === release) return;
       window.addEventListener("load", async () => {
@@ -37,7 +37,7 @@
       }, { once: true });
     })();
   </script>
-  <link rel="stylesheet" href="styles.css?v=41">
+  <link rel="stylesheet" href="styles.css?v=42">
 </head>
 <body>
   <a class="skip-link" href="#main">Przejdź do treści</a>
@@ -61,8 +61,8 @@
         <div class="hero-copy">
           <span class="eyebrow">Twój przewodnik · Martyna Podróże</span>
           <h1 id="heroTitle">Lombardia</h1>
-          <p class="hero-route">Bergamo · Como · Mediolan</p>
-          <p class="hero-lead">Cztery dni bez układania planu od zera. Trasy, transport i najważniejsze decyzje masz już zebrane w jednym miejscu.</p>
+          <p class="hero-route">Bergamo · jezioro Como · Mediolan</p>
+          <p class="hero-lead">Śpisz w Bergamo przez trzy noce. Nad jezioro i do Mediolanu jedziesz na cały dzień, bez zmiany noclegu.</p>
           <button class="primary-button" data-action="open-day" data-day="1">Rozpocznij podróż <span>→</span></button>
         </div>
       </div>
@@ -70,14 +70,21 @@
       <div class="home-content content-shell">
         <section class="intro-grid" aria-label="Najważniejsze informacje">
           <div><strong>4</strong><span>dni</span></div>
-          <div><strong>3</strong><span>miejsca</span></div>
+          <div><strong>1</strong><span>baza noclegowa</span></div>
           <div><strong>gotowe</strong><span>trasy dzień po dniu</span></div>
           <div><strong>offline</strong><span>plan i adresy</span></div>
         </section>
 
+        <details class="trip-prep">
+          <summary>Przed wyjazdem · bilety i rezerwacje</summary>
+          <p><b>Najpierw Mediolan.</b> Jeśli chcesz zobaczyć „Ostatnią Wieczerzę”, sprawdź <a href="https://cenacolovinciano.org/en/info/" target="_blank" rel="noopener">dostępne terminy</a> przed ustaleniem kolejności dni. Godzinę wejścia wpisaną na bilecie potraktuj jako stały punkt dnia. Na <a href="https://ticket.duomomilano.it/en/" target="_blank" rel="noopener">tarasy Duomo</a> wybierz osobno schody lub windę.</p>
+          <p><b>Dzień nad jeziorem.</b> Jeśli masz wolny wybór, zostaw na niego pogodniejszy z dwóch pełnych dni. Sprawdź <a href="https://www.villamonastero.eu/en/opening-hours-ticket/" target="_blank" rel="noopener">otwarcie ogrodu i muzeum</a>. W planie dnia 2 zapisz powrotne promy i pociąg.</p>
+          <p><b>Przed lotem.</b> W zakładce Tipy zaznacz wydatki w kalkulatorze i przygotuj plan offline. Zapisz bilety w telefonie. Mapy Google pobierz oddzielnie.</p>
+        </details>
+
         <section class="section-block">
           <div class="section-heading">
-            <div><span class="kicker">Twój plan</span><h2>Każdy dzień ma własny rytm</h2></div>
+            <div><span class="kicker">Twój plan</span><h2>Cztery dni z Bergamo</h2></div>
             <span class="tiny-note">zapis postępu w urządzeniu</span>
           </div>
           <div id="dayCards" class="day-cards"></div>
@@ -87,7 +94,7 @@
           <div class="big-number">01</div>
           <div>
             <span class="kicker">Jak korzystać</span>
-            <h2>Otwórz dzień. Zaznaczaj miejsca. Prowadź się dalej.</h2>
+            <h2>Zaznacz odwiedzone miejsca</h2>
             <p>W każdej karcie znajdziesz czas, koszt, adres i następny odcinek. Kody QR otwierają gotowe trasy w Mapach Google na drugim telefonie.</p>
           </div>
         </section>
@@ -150,7 +157,7 @@
         <div class="page-title"><span class="kicker">Przed wyjściem</span><h1>Małe rzeczy, duża różnica</h1><p>Transport, budżet i włoskie zwroty w jednym miejscu.</p></div>
         <section><div class="section-heading"><div><span class="kicker">Na miejscu</span><h2>Praktyczne tipy</h2></div></div><div id="tipGrid" class="tip-grid"></div></section>
         <section><div class="section-heading"><div><span class="kicker">Transport</span><h2>Bilety i połączenia</h2></div></div><div id="transportGrid" class="transport-grid"></div></section>
-        <section class="budget-section"><div class="section-heading"><div><span class="kicker">Kalkulator</span><h2>Twój budżet</h2></div><div id="budgetTotal" class="budget-total">0 €</div></div><div id="budgetDays" class="budget-days"></div></section>
+        <section class="budget-section"><div class="section-heading"><div><span class="kicker">Kalkulator</span><h2>Twój budżet</h2></div><div id="budgetTotal" class="budget-total">0 €</div></div><p>Szacunek dla jednej osoby w euro. Suma obejmuje zaznaczone pozycje, bez lotów i noclegów. Dodaj osobno pozostałe posiłki. Jeśli kupujesz IVOL na kilka dni, odznacz pokryte nim przejazdy i dolicz cenę karnetu tylko raz.</p><div id="budgetDays" class="budget-days"></div></section>
         <section><div class="section-heading"><div><span class="kicker">Minirozmówki</span><h2>Włoski na wyciągnięcie ręki</h2></div></div><div id="glossaryGrid" class="glossary-grid"></div></section>
         <section id="offlineSection" class="offline-section"></section>
         <section id="sourceList" class="source-list"></section>
@@ -204,6 +211,6 @@
 
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
-  <script type="module" src="app.js?v=41"></script>
+  <script type="module" src="app.js?v=42"></script>
 </body>
 </html>

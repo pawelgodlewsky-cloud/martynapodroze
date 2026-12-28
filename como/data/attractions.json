@@ -249,17 +249,17 @@
   "co-bergamo": {
     "tag": "TYMCZASOWA TRASA KOLEJOWA",
     "history": "Autobus zastępczy jest częścią długiej modernizacji linii Bergamo i Ponte San Pietro, a nie skutkiem chwilowej awarii. Pociągi nadal kursują po obu stronach zamkniętego odcinka, dlatego podróż wymaga przesiadki z autobusu z powrotem na kolej.",
-    "notice": "Ten wariant jest związany z pracami planowanymi do końca 2026 roku. Po zakończeniu modernizacji opis i ciekawostki trzeba ponownie zweryfikować.",
+    "notice": "Ten wariant jest związany z pracami planowanymi do grudnia 2027 roku. Przed wyjazdem sprawdź trasę w Trenord.",
     "facts": [
-      "Autobus zastępczy nie jest skutkiem chwilowej awarii. Odcinek kolejowy Bergamo–Ponte San Pietro jest zamknięty z powodu dużej modernizacji infrastruktury prowadzonej od lutego 2024 aż do końca 2026 roku.",
+      "Autobus zastępczy nie jest skutkiem chwilowej awarii. Odcinek kolejowy Bergamo–Ponte San Pietro jest zamknięty z powodu dużej modernizacji infrastruktury prowadzonej od lutego 2024 aż do grudnia 2027 roku.",
       "Po obu stronach zamkniętego fragmentu pociągi nadal kursują. Dlatego w Ponte San Pietro następuje przesiadka z autobusu z powrotem na kolej.",
       "Prace mają zwiększyć przepustowość jednej z najważniejszych kolejowych tras w rejonie Bergamo.",
       "Autobusy zastępcze jeżdżą w obu kierunkach, a część połączeń ma dodatkowy przystanek przy Bergamo Ospedale.",
       "W autobusach zastępczych nie można przewozić rowerów, a Trenord uprzedza, że czas przejazdu może się zmieniać w zależności od ruchu drogowego."
     ],
-    "featuredFact": "Autobus zastępczy nie jest skutkiem chwilowej awarii. Odcinek kolejowy Bergamo–Ponte San Pietro jest zamknięty z powodu dużej modernizacji infrastruktury prowadzonej od lutego 2024 aż do końca 2026 roku.",
+    "featuredFact": "Autobus zastępczy nie jest skutkiem chwilowej awarii. Odcinek kolejowy Bergamo–Ponte San Pietro jest zamknięty z powodu dużej modernizacji infrastruktury prowadzonej od lutego 2024 aż do grudnia 2027 roku.",
     "sources": [
-      { "label": "RFI i Trenord: modernizacja Bergamo i Ponte San Pietro", "url": "https://www.rfi.it/it/news-e-media/infomobilita/avvisi/2024/2/5/linee-milano---bergamo--via-carnate---lecco---bergamo-.html" }
+      { "label": "Trenord — modernizacja Bergamo i Ponte San Pietro", "url": "https://cantieri.trenord.it/it/lavori-tra-bergamo-e-ponte-san-pietro" }
     ]
   },
   "co-ponte-san-pietro": {
@@ -280,18 +280,18 @@
   "co-return": {
     "tag": "TRZY ŚRODKI TRANSPORTU",
     "history": "Powrót z Bellagio do Bergamo łączy historyczną żeglugę po jeziorze, kolej wzdłuż wschodniego brzegu i czasowy autobus zastępczy na ostatnim odcinku. To dobry przekrój przez różne epoki transportu w Lombardii.",
-    "notice": "Autobus na ostatnim odcinku jest rozwiązaniem czasowym związanym z pracami planowanymi do końca 2026 roku.",
+    "notice": "Autobus na ostatnim odcinku jest rozwiązaniem czasowym związanym z pracami planowanymi do grudnia 2027 roku.",
     "facts": [
       "To ciekawa podróż, bo w ciągu jednego powrotu korzystasz z trzech różnych środków transportu: promu, pociągu i autobusu zastępczego.",
       "Prom Bellagio–Varenna jest częścią centralnej sieci łączącej również Menaggio i Cadenabbia.",
       "Po wyjściu w Varenna wracasz na linię kolejową prowadzącą wzdłuż wschodniego brzegu jeziora w kierunku Lecco.",
       "W Lecco zmieniasz linię na trasę do Ponte San Pietro, linię kolejową działającą od 1863 roku.",
-      "Dopiero ostatni fragment Ponte San Pietro–Bergamo odbywa się obecnie autobusem. To rozwiązanie ma obowiązywać w związku z pracami infrastrukturalnymi do końca 2026 roku."
+      "Dopiero ostatni fragment Ponte San Pietro–Bergamo odbywa się obecnie autobusem. To rozwiązanie ma obowiązywać w związku z pracami infrastrukturalnymi do grudnia 2027 roku."
     ],
     "featuredFact": "To ciekawa podróż, bo w ciągu jednego powrotu korzystasz z trzech różnych środków transportu: promu, pociągu i autobusu zastępczego.",
     "sources": [
       { "label": "Navigazione Laghi: prom Bellagio i Varenna", "url": "https://www.navigazionelaghi.it/en/tickets-and-timetables-lake-como/" },
-      { "label": "RFI: prace na odcinku Bergamo i Ponte San Pietro", "url": "https://www.rfi.it/it/news-e-media/infomobilita/avvisi/2024/2/5/linee-milano---bergamo--via-carnate---lecco---bergamo-.html" }
+      { "label": "RFI: prace na odcinku Bergamo i Ponte San Pietro", "url": "https://cantieri.trenord.it/it/lavori-tra-bergamo-e-ponte-san-pietro" }
     ]
   },
   "co-lovers": {

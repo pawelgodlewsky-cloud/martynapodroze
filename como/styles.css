@@ -941,3 +941,11 @@ body.place-open { overflow: hidden; }
   .point-image { max-height: 140px; }
   .route-card { break-inside: avoid; color-adjust: exact; -webkit-print-color-adjust: exact; }
 }
+
+.trip-prep { margin: 20px 0; padding: 16px 18px; border: 1px solid var(--line); background: #fffdf8; border-radius: 18px; font-size: 15px; color: var(--ink); }
+.trip-prep summary { cursor: pointer; font-weight: 700; }
+.trip-prep a { color: #355a45; text-decoration: underline; text-underline-offset: 3px; }
+.return-fields { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,165px),1fr)); gap: 12px; }
+.return-fields label { min-width: 0; font-size: 13px; font-weight: 700; }
+.return-fields input { display: block; width: 100%; min-width: 0; min-height: 46px; background: white; border: 1px solid #989e90; border-radius: 8px; padding: 6px; color: var(--ink); font-size: 16px; }
+.budget-section > p { font-size: 14px; }

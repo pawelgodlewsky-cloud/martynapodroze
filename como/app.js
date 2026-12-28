@@ -580,6 +580,27 @@ function renderDay() {
   renderRoutes();
 }
 
+function setupReturnPlan() {
+  const panel = $("#returnPlan");
+  const fields = panel.querySelectorAll("input");
+  const note = panel.querySelector('[role="status"]');
+  function refresh() {
+    const {first, backup, train} = state.returnPlan || {};
+    note.textContent = first && backup && backup <= first
+      ? "Rezerwowy prom powinien odpływać później niż pierwszy."
+      : train && [first, backup].some(time => time && time >= train)
+        ? "Ten prom odpływa za późno na wybrany pociąg."
+        : "Porównaj godzinę dopłynięcia do Varenny z odjazdem pociągu.";
+  }
+  for (const field of fields) field.value = state.returnPlan?.[field.name] || "";
+  panel.addEventListener("input", () => {
+    state.returnPlan = Object.fromEntries(Array.from(fields, field => [field.name, field.value]));
+    saveState();
+    refresh();
+  });
+  refresh();
+}
+
 function renderDayTravelNotice() {
   const target = $("#dayTravelNotice");
   if (!target) return;
@@ -587,12 +608,23 @@ function renderDayTravelNotice() {
     target.innerHTML = "";
     return;
   }
-  const extraWorksActive = Date.now() <= Date.parse("2026-08-21T21:59:59Z");
-  target.innerHTML = `<article class="rail-works-card" aria-labelledby="railWorksTitle">
+  target.innerHTML = `<details class="trip-prep" id="returnPlan">
+    <summary>Powrót z Bellagio · zapisz godziny</summary>
+    <p>Najpierw znajdź <a href="https://www.trenord.it/en/" target="_blank" rel="noopener">pociąg Varenna-Esino → Bergamo</a>. W <a href="https://www.navigazionelaghi.it/en/tickets-and-timetables-lake-como/" target="_blank" rel="noopener">rozkładzie promów</a> wybierz dwa rejsy do Varenny. Nawet po drugim zostaw czas na zejście z promu i podejście na stację. Jeśli nie ma zapasu, zostań w Varennie.</p>
+    <div class="return-fields">
+      <label>Data wycieczki<input type="date" name="date"></label>
+      <label>Prom z Bellagio<input type="time" name="first"></label>
+      <label>Rezerwowy prom<input type="time" name="backup"></label>
+      <label>Pociąg z Varenny<input type="time" name="train"></label>
+    </div>
+    <p role="status"></p>
+    <small>Własne notatki na tym urządzeniu. Rozkłady sprawdź ponownie rano.</small>
+  </details>
+  <article class="rail-works-card" aria-labelledby="railWorksTitle">
     <div class="rail-works-head">
       <span class="rail-alert-mark" aria-hidden="true">!</span>
-      <div><span class="kicker">Ważne przed wyjazdem nad Como</span><h2 id="railWorksTitle">Do Varenny jedziesz przez remont</h2></div>
-      <div class="rail-date-stack"><span>autobus zastępczy</span><b>planowane do 31.12.2026</b></div>
+      <div><span class="kicker">Ważne przed wyjazdem nad Como</span><h2 id="railWorksTitle">Jak dojechać do Varenny</h2></div>
+      <div class="rail-date-stack"><span>autobus zastępczy</span><b>do grudnia 2027</b></div>
     </div>
     <p class="rail-intro">Pociągi nie kursują między Bergamo a Ponte San Pietro. Pierwszy odcinek pokonujesz autobusem zastępczym, a potem przesiadasz się na pociągi przez Lecco.</p>
     <div class="rail-route" aria-label="Trasa: Bergamo, Ponte San Pietro, Lecco, Varenna-Esino">
@@ -605,23 +637,23 @@ function renderDayTravelNotice() {
       <div class="rail-pass-copy"><span class="kicker">Bilet bez nieporozumień</span><h3>Wybierz jedną z dwóch opcji</h3><p>Obie pozwalają przejechać autobusami zastępczymi i pociągami regionalnymi. Nie kupujesz ich jednocześnie.</p></div>
       <div class="rail-ticket-options">
         <div><span>Opcja A</span><b>Zwykły bilet odcinkowy</b><p>W aplikacji wybierz relację <strong>Bergamo → Varenna-Esino</strong>. Jeden bilet obejmuje wskazany przez planer autobus zastępczy oraz pociągi na tej trasie.</p></div>
-        <div><span>Opcja B</span><b>IVOL — przejazdy bez limitu</b><p>Dobry, jeśli tego samego dnia korzystasz też z innych pociągów, autobusów lub komunikacji miejskiej w Lombardii.</p></div>
+        <div><span>Opcja B</span><b>IVOL — przejazdy bez limitu</b><p>Dodaj ceny zwykłych biletów w obie strony i innych przejazdów objętych IVOL. Jeśli suma przekracza 18 €, jednodniowy IVOL wychodzi taniej.</p></div>
       </div>
-      <div class="rail-pass-prices" aria-label="Ceny biletu IVOL"><span><b>1 dzień</b>17,50 €</span><span><b>2 dni</b>29 €</span><span><b>3 dni</b>35 €</span><span><b>7 dni</b>46,50 €</span></div>
+      <div class="rail-pass-prices" aria-label="Ceny biletu IVOL"><span><b>1 dzień</b>18 €</span><span><b>2 dni</b>30 €</span><span><b>3 dni</b>35,50 €</span><span><b>7 dni</b>47,50 €</span></div>
       <p class="rail-pass-warning"><b>Ważne:</b> IVOL nie zastępuje biletu na prom Varenna ↔ Bellagio — prom kupujesz osobno.</p>
       <a href="https://www.trenord.it/en/tickets/travel-titles/daily-tickets/" target="_blank" rel="noopener">Sprawdź IVOL w Trenord ↗</a>
     </div>
-    <div class="rail-key-note"><b>Jak znaleźć właściwy autobus?</b><p>Standardowo odjeżdża z <strong>Piazzale Guglielmo Marconi</strong>, przed dworcem kolejowym. Stań plecami do głównego wejścia — wiata jest po prawej, obok foodtrucka i parkingu rowerowego. Szukaj białego autokaru NorisViaggi z kartką „Ponte S. Pt”. To nie jest autobus miejski ATB i nie jedzie bezpośrednio do Lecco.</p></div>
-    ${extraWorksActive ? `<div class="rail-temporary"><span>Do 21.08.2026</span><p>Trwają dodatkowe prace między Calolziocorte a Ponte San Pietro. Dla części zmienionych kursów RFI wskazuje <b>pensilinę 10 Autostazione przy Via Bartolomeo Bono</b>, a autobus może jechać do Calolziocorte lub — 21 sierpnia — aż do Lecco. Dokładny wariant z planera Trenord ma pierwszeństwo.</p></div>` : ""}
+    <div class="rail-key-note"><b>Jak znaleźć właściwy autobus?</b><p>W szczegółach połączenia odszukaj bus sostitutivo. Sprawdź przystanek, godzinę i kierunek. W razie wątpliwości zapytaj kierowcę „Va a Ponte San Pietro?”.</p></div>
     <ol class="rail-checklist">
       <li><b>Wybierz bilet:</b> zwykły Bergamo → Varenna-Esino albo IVOL. Jeden z nich wystarczy na całą trasę lądową.</li>
-      <li><b>W Bergamo:</b> przyjdź 30 minut wcześniej i znajdź biały autokar z kartką „Ponte S. Pt”.</li>
-      <li><b>W Ponte San Pietro:</b> po wyjściu z autobusu odwróć się do stacji, wejdź i skręć w prawo. Obejdź tory dookoła do pociągu jadącego do Lecco — najczęściej odjeżdża z peronu 2, ale potwierdź go na tablicy.</li>
+      <li><b>W Bergamo:</b> przyjdź 30 minut wcześniej i potwierdź kierunek na przystanku.</li>
+      <li><b>W Ponte San Pietro:</b> sprawdź tor (binario) pociągu do Lecco na tablicy Partenze. Idź oznakowanym przejściem.</li>
       <li><b>W Lecco:</b> przesiądź się do drugiego pociągu. Na tablicy szukaj Varenna-Esino; zwykle będzie to kierunek Colico, Sondrio albo Tirano.</li>
     </ol>
     <div class="rail-actions"><a href="https://mediolanbergamo.pl/autobus-z-bergamo-do-lecco/" target="_blank" rel="noopener">Zobacz opis i zdjęcia przystanku ↗</a><a href="https://www.trenord.it/en/routes-and-timetables/journey/" target="_blank" rel="noopener">Sprawdź połączenie w Trenord ↗</a></div>
-    <p class="rail-source-note">Lokalizacja i wygląd autobusu: MediolanBergamo.pl. Termin remontu i zmiany ruchu: RFI. Rozkład sprawdź ponownie dzień wcześniej i rano.</p>
+    <p class="rail-source-note">Lokalizacja i wygląd autobusu: MediolanBergamo.pl. <a href="https://cantieri.trenord.it/it/lavori-tra-bergamo-e-ponte-san-pietro" target="_blank" rel="noopener">Komunikat Trenord o pracach</a>. Rozkład sprawdź ponownie dzień wcześniej i rano.</p>
   </article>`;
+  setupReturnPlan();
 }
 
 function disabledModeFor(point) {
@@ -1068,9 +1100,9 @@ function transportSteps(item) {
   const stops = String(item.route || "").split("→").map(value => value.trim()).filter(Boolean);
   if (item.id === "varenna-works") {
     return [
-      "Podejdź na Bergamo Autostazione i znajdź stanowisko 10.",
+      "Sprawdź przystanek w szczegółach swojego kursu w Trenord.",
       "Wsiądź do autobusu zastępczego wskazanego dla biletu do Varenna-Esino.",
-      "Zależnie od rozkładu przesiądź się w Ponte San Pietro albo jedź autobusem do Calolziocorte.",
+      "W standardowym wariancie wysiądź w Ponte San Pietro.",
       "Kontynuuj pociągiem do Lecco, a tam wybierz pociąg w kierunku Colico, Sondrio lub Tirano.",
       "Wysiądź na Varenna-Esino. Jeden zakup relacji może obejmować cały łańcuch, ale sprawdź go ponownie dzień wcześniej i rano."
     ];
@@ -1088,7 +1120,7 @@ async function prepareOffline() {
   const button = $('[data-action="offline-prepare"]');
   if (button) { button.disabled = true; button.textContent = "Przygotowuję…"; }
   try {
-    const urls = ["./", "index.html", "styles.css?v=41", "app.js?v=41", "manifest.webmanifest", ...DATA_FILES.map(name => `data/${name}.json`)];
+    const urls = ["./", "index.html", "styles.css?v=42", "app.js?v=42", "manifest.webmanifest", ...DATA_FILES.map(name => `data/${name}.json`)];
     await Promise.all(urls.map(url => fetch(url, {cache:"reload"}).then(response => { if (!response.ok) throw new Error(url); })));
     if ("serviceWorker" in navigator) await navigator.serviceWorker.ready;
     state.offlinePreparedAt = new Date().toISOString();
@@ -1288,8 +1320,8 @@ document.addEventListener("click", event => {
     else { $("#restaurantGrid").scrollIntoView({behavior:"smooth"}); toast("Lokale najbliższe trasie są poniżej"); }
   }
   if (action === "reset-progress") {
-    if (confirm("Wyczyścić cały postęp, zapisane miejsca, preferencje i budżet?")) {
-      state.done=[]; state.saved=[]; state.budget={}; state.currentPoint={}; state.energyByDay={}; state.delayPlans={}; state.preferences={pace:"normal",interests:[],budget:"normal"}; state.offlinePreparedAt=null;
+    if (confirm("Wyczyścić cały postęp, zapisane miejsca, preferencje, godziny powrotu i budżet?")) {
+      state.returnPlan={}; state.done=[]; state.saved=[]; state.budget={}; state.currentPoint={}; state.energyByDay={}; state.delayPlans={}; state.preferences={pace:"normal",interests:[],budget:"normal"}; state.offlinePreparedAt=null;
       saveState(); renderSaved(); toast("Dane wyczyszczone");
     }
   }
@@ -1362,7 +1394,7 @@ async function init() {
     updateNetwork();
     window.addEventListener("online", updateNetwork);
     window.addEventListener("offline", updateNetwork);
-    if ("serviceWorker" in navigator && location.protocol.startsWith("http")) navigator.serviceWorker.register("sw.js?v=41", { updateViaCache: "none" }).catch(() => {});
+    if ("serviceWorker" in navigator && location.protocol.startsWith("http")) navigator.serviceWorker.register("sw.js?v=42", { updateViaCache: "none" }).catch(() => {});
   } catch (error) {
     $("#homeView").innerHTML = `<div class="content-shell empty-state" style="margin-top:40px"><h1>Nie udało się otworzyć przewodnika</h1><p>Uruchom folder przez lokalny serwer WWW. Szczegóły: ${escapeHtml(error.message)}</p></div>`;
   }

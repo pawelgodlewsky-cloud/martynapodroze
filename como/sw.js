@@ -1,6 +1,6 @@
-const CACHE = "lombardia-v41-real-travel-photos";
+const CACHE = "lombardia-v42-return-plan";
 const LOCAL = [
-  "./", "index.html", "styles.css", "app.js", "manifest.webmanifest",
+  "./", "index.html", "styles.css?v=42", "app.js?v=42", "manifest.webmanifest",
   "assets/bergamo.webp", "assets/como.webp", "assets/milano.webp", "assets/logo-martyna.png", "assets/logo-martyna.webp", "assets/app-icon.svg",
   "assets/places/bgy-airport.webp", "assets/places/bergamo-airport-bus.webp", "assets/places/stazione-bergamo.webp",
   "assets/places/borgo-pignolo-cafe.webp", "assets/places/borgo-san-bernardino.webp", "assets/places/accademia-carrara.webp",
@@ -46,7 +46,7 @@ self.addEventListener("install", event => {
 });
 
 self.addEventListener("activate", event => {
-  event.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(key => key !== CACHE).map(key => caches.delete(key)))).then(() => self.clients.claim()));
+  event.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(key => key.startsWith("lombardia-v") && key !== CACHE).map(key => caches.delete(key)))).then(() => self.clients.claim()));
 });
 
 self.addEventListener("fetch", event => {
