@@ -131,7 +131,7 @@ a { color: inherit; }
   .contents-grid p { font-size: 12px; }
   .preview-heading { display: block; margin-bottom: 30px; }
   .preview-heading > p { margin-top: 18px; }
-  .preview-track { width: calc(100% + 16px); display: flex; gap: 16px; overflow-x: auto; padding: 0 16px 12px 0; scroll-snap-type: x mandatory; scrollbar-width: thin; }
+  .preview-track { width: 100%; display: flex; gap: 16px; overflow-x: auto; padding: 0 16px 12px 0; scroll-snap-type: x mandatory; scrollbar-width: thin; }
   .preview-track figure { flex: 0 0 min(76vw, 292px); scroll-snap-align: start; }
   .author-grid { display: flex; flex-direction: column; gap: 48px; align-items: stretch; }
   .author-image { width: calc(100% - 14px); max-width: 520px; }
@@ -156,3 +156,17 @@ a { color: inherit; }
   html { scroll-behavior: auto; }
   .buy-button { transition: none; }
 }
+
+.route-jump { font: 700 14px var(--sans); color: var(--olive-dark); text-underline-offset: 4px; }
+.itinerary { max-width: 860px; padding-block: clamp(44px,6vw,84px); }
+.itinerary h2 { font: 600 clamp(36px,5vw,58px)/1.07 var(--serif); margin: 0 0 24px; }
+.itinerary p:not(.section-label) { line-height: 1.75; margin: 0 0 20px; max-width: 70ch; }
+.itinerary details { border-top: 1px solid var(--line); }
+.itinerary details:last-child { border-bottom: 1px solid var(--line); }
+.itinerary summary { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 16px; padding: 21px 34px 21px 0; cursor: pointer; font-weight: 700; position: relative; }
+.itinerary summary::-webkit-details-marker { display:none; }
+.itinerary summary::after { content: "+"; position: absolute; right: 4px; color: var(--olive); font-size: 24px; }
+.itinerary details[open] summary::after { content: "−"; }
+.itinerary small { color: var(--muted); font-weight: 500; }
+.itinerary details[open] summary { color: var(--olive-dark); }
+.itinerary a { overflow-wrap: anywhere; }
