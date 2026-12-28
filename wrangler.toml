@@ -26,6 +26,8 @@ routes = [
 ]
 
 [vars]
+LOMBARDIA_REVIEW_SHA256 = "ce22c1193fb4eb576901e754b071f768fa3f7b3378e80b1a378a87a8c8bcdfbf"
+LOMBARDIA_REVIEW_UNTIL = "2027-01-04T22:59:59Z"
 ADMIN_EMAIL = "podroz.martyna@gmail.com"
 MAILERLITE_GROUP_ID = "195505150832411742"
 TRANSACTIONAL_FROM_EMAIL = "Martyna_podroze <przewodnik@martynapodroze.pl>"

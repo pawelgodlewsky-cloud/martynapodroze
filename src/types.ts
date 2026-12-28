@@ -28,6 +28,8 @@ export interface Env {
   STRIPE_PAYMENT_LINK_ID?: string;
   COMMERCE_ACCESS_SECRET?: string;
   GUIDE_PREVIEW_TOKEN?: string;
+  LOMBARDIA_REVIEW_SHA256?: string;
+  LOMBARDIA_REVIEW_UNTIL?: string;
   RESEND_API_KEY?: string;
   TRANSACTIONAL_FROM_EMAIL?: string;
 }

@@ -6,7 +6,7 @@ const GUIDE_CURRENCY = "pln";
 const MAX_GUIDE_DEVICES = 3;
 const DEVICE_COOKIE = "mp_lombardia_access";
 const TOKEN_TOLERANCE_SECONDS = 300;
-const GITHUB_GUIDE_ROOT = "https://raw.githubusercontent.com/pawelgodlewsky-cloud/martynapodroze/e8512bcd22f60c82ab80597d2a158602e18d42ab/como";
+const GITHUB_GUIDE_ROOT = "https://raw.githubusercontent.com/pawelgodlewsky-cloud/martynapodroze/62541c0c9e7fcd4b0c5ae3947892fac6c2ef6462/como";
 const GUIDE_PREVIEW_ROOT = "/podglad/como/";
 const ROME_GUIDE_ROOT = "https://raw.githubusercontent.com/pawelgodlewsky-cloud/martynapodroze/68bff12b30ff29b9f757a15143a97ecf6809b896/rome";
 const SHARED_GUIDE_ROOT = "https://raw.githubusercontent.com/pawelgodlewsky-cloud/martynapodroze/5dd34292590f15ecc3b0f10b3f6fb67d1d146b13/guides";
@@ -245,7 +245,12 @@ export async function publicGuidePreview(request: Request, env: Env): Promise<Re
   const path = url.pathname.slice(GUIDE_PREVIEW_ROOT.length);
   const separator = path.indexOf("/");
   const token = separator >= 0 ? path.slice(0, separator) : path;
-  if (!env.GUIDE_PREVIEW_TOKEN || !/^[A-Za-z0-9_-]{24,128}$/.test(token) || !safeEqual(token, env.GUIDE_PREVIEW_TOKEN)) {
+  const validFormat = /^[A-Za-z0-9_-]{24,128}$/.test(token);
+  const permanent = validFormat && env.GUIDE_PREVIEW_TOKEN && safeEqual(token, env.GUIDE_PREVIEW_TOKEN);
+  const review = !permanent && validFormat && env.LOMBARDIA_REVIEW_SHA256 &&
+    Date.now() < Date.parse(env.LOMBARDIA_REVIEW_UNTIL ?? "") &&
+    safeEqual(await sha256(token), env.LOMBARDIA_REVIEW_SHA256);
+  if (!permanent && !review) {
     return new Response("Not found", { status: 404, headers: { "X-Robots-Tag": "noindex, nofollow, noarchive" } });
   }
   if (separator < 0) return Response.redirect(`${url.origin}${GUIDE_PREVIEW_ROOT}${token}/`, 308);

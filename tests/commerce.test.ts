@@ -40,7 +40,7 @@ describe("commerce security", () => {
     expect(response.status).toBe(200);
     expect(response.headers.get("Content-Type")).toBe("text/css; charset=utf-8");
     expect(response.headers.get("X-Robots-Tag")).toBe("noindex, nofollow, noarchive");
-    expect(fetchMock).toHaveBeenCalledWith("https://raw.githubusercontent.com/pawelgodlewsky-cloud/martynapodroze/e8512bcd22f60c82ab80597d2a158602e18d42ab/como/styles.css", expect.any(Object));
+    expect(fetchMock).toHaveBeenCalledWith("https://raw.githubusercontent.com/pawelgodlewsky-cloud/martynapodroze/62541c0c9e7fcd4b0c5ae3947892fac6c2ef6462/como/styles.css", expect.any(Object));
 
     const denied = await publicGuidePreview(new Request("https://martynapodroze.pl/podglad/como/not-a-real-token/"), { GUIDE_PREVIEW_TOKEN: token } as never);
     expect(denied.status).toBe(404);
