@@ -146,6 +146,23 @@
               },
               {
                 "@type": "Offer",
+                "url": "https://martynapodroze.pl/przewodnik-rzym/",
+                "price": "59",
+                "priceCurrency": "PLN",
+                "availability": "https://schema.org/InStock",
+                "itemOffered": {
+                  "@type": "Book",
+                  "name": "Rzym w 3 dni bez samochodu",
+                  "description": "Interaktywny przewodnik po Rzymie z trasami, biletami, dojazdami z lotnisk, wariantami pod godziny lotów i dodatkowym dniem w Tivoli.",
+                  "bookFormat": "https://schema.org/EBook",
+                  "inLanguage": "pl-PL",
+                  "author": {
+                    "@id": "https://martynapodroze.pl/#person"
+                  }
+                }
+              },
+              {
+                "@type": "Offer",
                 "url": "https://martynapodroze.pl/#lot-nocleg",
                 "itemOffered": {
                   "@type": "Service",
@@ -1007,6 +1024,10 @@
       background:
         linear-gradient(90deg, transparent 0 16%, rgba(255, 255, 255, 0.5) 16% 19%, transparent 19% 45%, rgba(255, 255, 255, 0.5) 45% 48%, transparent 48%),
         linear-gradient(180deg, #91cbdc 0 34%, #dfaa72 34% 65%, #826e5c 65%);
+    }
+
+    .scene-rome {
+      background: linear-gradient(135deg, rgba(28, 54, 45, .2), rgba(28, 54, 45, .78)), url("/assets/postcard-rome.jpg") center 38% / cover;
     }
 
     .scene-bergamo::before {
@@ -2295,6 +2316,7 @@
 
     .scene-corfu,
     .scene-bergamo,
+    .scene-rome,
     .scene-lisbon {
       background-color: #ddd2c7;
       background-position: center;
@@ -4043,6 +4065,29 @@
               </ul>
               <a class="trip-card-link" href="/przewodnik-lombardia/">
                 <span>Zobacz plan 4 dni</span>
+                <span aria-hidden="true">→</span>
+              </a>
+            </div>
+            </article>
+            <article class="trip-card guide-card" data-days="1" data-budget="0" data-option-value="guide-rome" data-option-label="Rzym 3 dni - 59 zł" data-product-url="/przewodnik-rzym/">
+            <div class="card-scene scene-rome">
+              <span class="card-day">DOSTĘPNY ONLINE</span>
+              <span class="card-location">3 dni w Rzymie</span>
+            </div>
+            <div class="trip-card-body">
+              <h3><a href="/przewodnik-rzym/">Rzym w 3 dni bez samochodu</a></h3>
+              <p class="product-summary">Koloseum, Watykan, Trevi i Trastevere. Do tego warianty pod godziny lotów, dojazdy z Fiumicino i Ciampino oraz dodatkowy dzień pociągiem do Tivoli.</p>
+              <div class="price-row">
+                <strong>59 zł</strong>
+                <span>jednorazowo<br>dostęp przez e-mail</span>
+              </div>
+              <ul class="product-features">
+                <li>3 gotowe dni i dodatkowy wariant Tivoli</li>
+                <li>bilety, rezerwacje i transfery z obu lotnisk</li>
+                <li>plan dopasowany do godzin przylotu i odlotu</li>
+              </ul>
+              <a class="trip-card-link" href="/przewodnik-rzym/">
+                <span>Zobacz plan 3 dni</span>
                 <span aria-hidden="true">→</span>
               </a>
             </div>
