@@ -26,6 +26,7 @@ export interface Env {
   ALLOW_LOCAL_ADMIN?: string;
   STRIPE_WEBHOOK_SECRET?: string;
   STRIPE_PAYMENT_LINK_ID?: string;
+  STRIPE_RZYM_PAYMENT_LINK_ID?: string;
   COMMERCE_ACCESS_SECRET?: string;
   GUIDE_PREVIEW_TOKEN?: string;
   LOMBARDIA_REVIEW_SHA256?: string;

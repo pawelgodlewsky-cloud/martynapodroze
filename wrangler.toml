@@ -32,6 +32,7 @@ ADMIN_EMAIL = "podroz.martyna@gmail.com"
 MAILERLITE_GROUP_ID = "195505150832411742"
 TRANSACTIONAL_FROM_EMAIL = "Martyna_podroze <przewodnik@martynapodroze.pl>"
 STRIPE_PAYMENT_LINK_ID = "plink_1U8PrvGma628jLpWAvxXY3uj"
+STRIPE_RZYM_PAYMENT_LINK_ID = "plink_1Us41IGma628jLpWez29K5H2"
 
 [assets]
 directory = "./worker-public"

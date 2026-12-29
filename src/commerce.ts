@@ -49,6 +49,7 @@ interface OrderRow {
   status: string;
   email_sent_at: string | null;
   access_disabled_at: string | null;
+  product_slug: string;
 }
 
 function htmlEscape(value: string): string {
@@ -104,9 +105,10 @@ async function accessToken(sessionId: string, secret: string): Promise<string> {
   return `${sessionId}.${bytesToBase64Url(await hmac(secret, `activate:${sessionId}`))}`;
 }
 
-async function guideAccessLink(sessionId: string, secret: string): Promise<string> {
+async function guideAccessLink(sessionId: string, secret: string, productSlug = "lombardia"): Promise<string> {
   const token = await accessToken(sessionId, secret);
-  return `https://martynapodroze.pl/como/?token=${encodeURIComponent(token)}`;
+  const path = productSlug === "rzym" ? "/dostep/rzym/" : "/dostep/lombardia/";
+  return `https://martynapodroze.pl${path}?token=${encodeURIComponent(token)}`;
 }
 
 async function validAccessToken(token: string, secret: string): Promise<string | null> {
@@ -129,7 +131,7 @@ function deviceCookie(token: string): string {
   return `${DEVICE_COOKIE}=${encodeURIComponent(token)}; Path=/; Max-Age=31536000; HttpOnly; Secure; SameSite=Lax`;
 }
 
-async function sendAccessEmail(email: string, link: string, env: Env): Promise<boolean> {
+async function sendAccessEmail(email: string, link: string, env: Env, productSlug = "lombardia"): Promise<boolean> {
   if (!env.RESEND_API_KEY || !env.TRANSACTIONAL_FROM_EMAIL) return false;
   const response = await fetch("https://api.resend.com/emails", {
     method: "POST",
@@ -137,7 +139,7 @@ async function sendAccessEmail(email: string, link: string, env: Env): Promise<b
     body: JSON.stringify({
       from: env.TRANSACTIONAL_FROM_EMAIL,
       to: [email],
-      subject: "Twój przewodnik po Lombardii jest gotowy",
+      subject: `Twój przewodnik po ${productSlug === "rzym" ? "Rzymie" : "Lombardii"} jest gotowy`,
       html: `<div style="background:#f5f0e7;padding:32px 16px;font-family:Arial,sans-serif;color:#20271f"><div style="max-width:600px;margin:auto;background:#fffdf8;border:1px solid #ded5c6;padding:36px"><p style="font-size:12px;letter-spacing:.14em;color:#7b573f;font-weight:700">MARTYNA_PODROZE</p><h1 style="font-family:Georgia,serif;font-weight:500">Twój przewodnik jest gotowy</h1><p style="line-height:1.6;color:#556055">Dziękuję za zakup interaktywnego przewodnika po Lombardii.</p><p style="line-height:1.6;color:#556055">Kliknij poniżej, aby aktywować dostęp. Przewodnik możesz uruchomić na maksymalnie trzech urządzeniach lub przeglądarkach.</p><p style="margin:28px 0"><a href="${htmlEscape(link)}" style="display:inline-block;background:#556247;color:#fff;text-decoration:none;padding:16px 24px;font-weight:700">Otwórz przewodnik</a></p><p style="font-size:14px;line-height:1.6;color:#6f776e">Otwórz link w przeglądarce, której użyjesz w podróży. Na początku planu znajdziesz listę rezerwacji. Przed wyjazdem przejdź do zakładki Tipy i wybierz „Przygotuj teraz”, żeby zapisać plan i adresy offline. Postęp zostaje w tej przeglądarce.</p><p>Zachowaj tę wiadomość. Jeśli przycisk nie działa, wklej ten adres do przeglądarki:<br><a href="${htmlEscape(link)}" style="color:#556247;word-break:break-all">${htmlEscape(link)}</a></p><p style="font-size:14px;line-height:1.6;color:#6f776e">W razie problemów napisz na <a href="mailto:podroz.martyna@gmail.com" style="color:#556247">podroz.martyna@gmail.com</a>.</p><p style="margin-top:28px">Miłego wyjazdu!<br>Martyna_podroze</p></div></div>`,
       text: `Dziękuję za zakup interaktywnego przewodnika po Lombardii.\n\nAktywuj dostęp: ${link}\n\nPrzewodnik możesz uruchomić na maksymalnie trzech urządzeniach lub przeglądarkach. Otwórz link w przeglądarce, której użyjesz w podróży. Na początku planu znajdziesz listę rezerwacji. Przed wyjazdem przejdź do zakładki Tipy i wybierz „Przygotuj teraz”, żeby zapisać plan i adresy offline. Postęp zostaje w tej przeglądarce. Zachowaj tę wiadomość.\n\nPomoc: podroz.martyna@gmail.com\n\nMiłego wyjazdu!\nMartyna_podroze`
     })
@@ -147,10 +149,10 @@ async function sendAccessEmail(email: string, link: string, env: Env): Promise<b
 
 export async function sendGuideAccessForOrder(orderId: string, env: Env, force = false): Promise<boolean> {
   if (!env.COMMERCE_ACCESS_SECRET || !env.DB) return false;
-  const order = await env.DB.prepare(`SELECT id, customer_email, status, email_sent_at, access_disabled_at
+  const order = await env.DB.prepare(`SELECT id, customer_email, status, email_sent_at, access_disabled_at, product_slug
     FROM commerce_orders WHERE id = ?`).bind(orderId).first<OrderRow>();
   if (!order || order.status !== "paid" || order.access_disabled_at || (!force && order.email_sent_at)) return false;
-  const sent = await sendAccessEmail(order.customer_email, await guideAccessLink(order.id, env.COMMERCE_ACCESS_SECRET), env);
+  const sent = await sendAccessEmail(order.customer_email, await guideAccessLink(order.id, env.COMMERCE_ACCESS_SECRET, order.product_slug), env, order.product_slug);
   if (sent) {
     await env.DB.prepare("UPDATE commerce_orders SET email_sent_at=CURRENT_TIMESTAMP, updated_at=CURRENT_TIMESTAMP WHERE id = ?").bind(order.id).run();
   }
@@ -175,12 +177,13 @@ export async function stripeWebhook(request: Request, env: Env): Promise<Respons
   const email = (session?.customer_details?.email ?? session?.customer_email ?? "").trim().toLowerCase();
   if (!session?.id || session.payment_status !== "paid" || !/^\S+@\S+\.\S+$/.test(email)) return new Response("Session is not paid or has no email", { status: 400 });
   if (session.amount_total !== GUIDE_AMOUNT || session.currency?.toLowerCase() !== GUIDE_CURRENCY) return new Response("Unexpected product", { status: 400 });
-  if (env.STRIPE_PAYMENT_LINK_ID && session.payment_link !== env.STRIPE_PAYMENT_LINK_ID) return new Response("Unexpected payment link", { status: 400 });
+  const productSlug = session.payment_link === env.STRIPE_RZYM_PAYMENT_LINK_ID ? "rzym" : "lombardia";
+  if ((env.STRIPE_PAYMENT_LINK_ID || env.STRIPE_RZYM_PAYMENT_LINK_ID) && session.payment_link !== env.STRIPE_PAYMENT_LINK_ID && session.payment_link !== env.STRIPE_RZYM_PAYMENT_LINK_ID) return new Response("Unexpected payment link", { status: 400 });
 
-  await env.DB.prepare(`INSERT INTO commerce_orders (id, payment_intent_id, customer_email, amount_total, currency, payment_link_id)
-    VALUES (?, ?, ?, ?, ?, ?) ON CONFLICT(id) DO UPDATE SET payment_intent_id=excluded.payment_intent_id, customer_email=excluded.customer_email, updated_at=CURRENT_TIMESTAMP`)
-    .bind(session.id, session.payment_intent ?? null, email, session.amount_total, session.currency.toLowerCase(), session.payment_link ?? null).run();
-  const order = await env.DB.prepare("SELECT id, customer_email, status, email_sent_at, access_disabled_at FROM commerce_orders WHERE id = ?").bind(session.id).first<OrderRow>();
+  await env.DB.prepare(`INSERT INTO commerce_orders (id, payment_intent_id, customer_email, amount_total, currency, payment_link_id, product_slug)
+    VALUES (?, ?, ?, ?, ?, ?, ?) ON CONFLICT(id) DO UPDATE SET payment_intent_id=excluded.payment_intent_id, customer_email=excluded.customer_email, product_slug=excluded.product_slug, updated_at=CURRENT_TIMESTAMP`)
+    .bind(session.id, session.payment_intent ?? null, email, session.amount_total, session.currency.toLowerCase(), session.payment_link ?? null, productSlug).run();
+  const order = await env.DB.prepare("SELECT id, customer_email, status, email_sent_at, access_disabled_at, product_slug FROM commerce_orders WHERE id = ?").bind(session.id).first<OrderRow>();
   if (!order || order.status !== "paid") return new Response("Order unavailable", { status: 409 });
 
   if (!order.email_sent_at) {
